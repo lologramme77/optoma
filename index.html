@@ -1,0 +1,52 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Optoma ZU607T</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--border:#334155}
+*{box-sizing:border-box;font-family:-apple-system,sans-serif}
+body{background:var(--bg);color:var(--text);margin:0;padding:20px;display:flex;flex-direction:column;align-items:center}
+.c{width:100%;max-width:420px}
+header{text-align:center;margin-bottom:20px}
+h1{font-size:1.4rem;margin:0}
+.sub{font-size:.85rem;color:var(--muted)}
+.rs{display:flex;background:var(--card);border-radius:12px;padding:4px;margin-bottom:18px;border:1px solid var(--border)}
+.rb{flex:1;background:0 0;border:none;color:var(--muted);padding:8px;border-radius:8px;font-weight:600}
+.rb.a{background:var(--accent);color:#0f172a}
+.cd{background:var(--card);border-radius:16px;padding:16px;margin-bottom:14px;border:1px solid var(--border)}
+.ih{display:flex;justify-content:space-between;margin-bottom:8px}
+label{font-weight:600;color:var(--accent)}
+.u{font-size:.8rem;color:var(--muted)}
+input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);font-size:1.5rem;font-weight:700;padding:10px;border-radius:10px}
+.ri{margin-top:8px;font-size:.85rem;color:var(--muted);background:rgba(15,23,42,.5);padding:8px;border-radius:8px}
+.ri strong{color:var(--text)}
+.dg{text-align:center;font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="c">
+<header><h1>Optoma ZU607T</h1><div class="sub">Ratio 1.20:1 - 1.92:1 (Zoom 1.6x)</div></header>
+<div class="rs">
+<button class="rb a" onclick="sr(1.6,this)">16:10</button>
+<button class="rb" onclick="sr(16/9,this)">16:9</button>
+<button class="rb" onclick="sr(4/3,this)">4:3</button>
+</div>
+<div class="cd"><div class="ih"><label>Distance</label><span class="u">mètres (m)</span></div><input type="number" id="d" step="0.01" inputmode="decimal" placeholder="Ex: 3.50" oninput="cd()"><div class="ri" id="di">Entrez une mesure</div></div>
+<div class="cd"><div class="ih"><label>Largeur</label><span class="u">mètres (m)</span></div><input type="number" id="w" step="0.01" inputmode="decimal" placeholder="Ex: 2.50" oninput="cw()"><div class="ri" id="wi">Plage zoom largeur</div></div>
+<div class="cd"><div class="ih"><label>Hauteur</label><span class="u">mètres (m)</span></div><input type="number" id="h" step="0.01" inputmode="decimal" placeholder="Ex: 1.56" oninput="ch()"><div class="ri" id="hi">Plage zoom hauteur</div></div>
+<div class="dg" id="dg">Diagonale : --</div>
+</div>
+<script>
+let r=1.6,le='d';const dE=document.getElementById('d'),wE=document.getElementById('w'),hE=document.getElementById('h');
+function sr(v,b){r=v;document.querySelectorAll('.rb').forEach(x=>x.classList.remove('a'));b.classList.add('a');if(le=='d')cd();else if(le=='w')cw();else ch()}
+function ud(a,b){const c=a/r,d=b/r,e=Math.hypot(a,c),f=Math.hypot(b,d);document.getElementById('dg').innerHTML=Math.abs(a-b)<.005?`Diagonale : <strong>${e.toFixed(2)} m</strong> (${Math.round(e*39.37)}")`:`Diagonale : <strong>${e.toFixed(2)} m</strong> à <strong>${f.toFixed(2)} m</strong>`}
+function cd(){le='d';const v=parseFloat(dE.value);if(!v||v<=0)return;const a=v/1.92,b=v/1.2;wE.value=((a+b)/2).toFixed(2);hE.value=(((a+b)/2)/r).toFixed(2);document.getElementById('di').innerHTML=`Fixée à <strong>${v.toFixed(2)} m</strong>`;document.getElementById('wi').innerHTML=`Zoom : <strong>${a.toFixed(2)} m</strong> à <strong>${b.toFixed(2)} m</strong>`;document.getElementById('hi').innerHTML=`Zoom : <strong>${(a/r).toFixed(2)} m</strong> à <strong>${(b/r).toFixed(2)} m</strong>`;ud(a,b)}
+function cw(){le='w';const v=parseFloat(wE.value);if(!v||v<=0)return;const a=v*1.2,b=v*1.92;hE.value=(v/r).toFixed(2);dE.value=((a+b)/2).toFixed(2);document.getElementById('di').innerHTML=`Recul : <strong>${a.toFixed(2)} m</strong> à <strong>${b.toFixed(2)} m</strong>`;document.getElementById('wi').innerHTML=`Fixée à <strong>${v.toFixed(2)} m</strong>`;document.getElementById('hi').innerHTML=`Exacte : <strong>${(v/r).toFixed(2)} m</strong>`;ud(v,v)}
+function ch(){le='h';const v=parseFloat(hE.value);if(!v||v<=0)return;const w=v*r,a=w*1.2,b=w*1.92;wE.value=w.toFixed(2);dE.value=((a+b)/2).toFixed(2);document.getElementById('di').innerHTML=`Recul : <strong>${a.toFixed(2)} m</strong> à <strong>${b.toFixed(2)} m</strong>`;document.getElementById('wi').innerHTML=`Exacte : <strong>${w.toFixed(2)} m</strong>`;document.getElementById('hi').innerHTML=`Fixée à <strong>${v.toFixed(2)} m</strong>`;ud(w,w)}
+</script>
+</body>
+</html>
