@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Epson EB-L1505U</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--tx:#f8fafc;--mu:#94a3b8;--ac:#38bdf8;--ok:#34d399;--wn:#fbbf24;--bd:#334155}
+*{box-sizing:border-box;font-family:-apple-system,sans-serif}
+body{background:var(--bg);color:var(--tx);margin:0;padding:16px;display:flex;flex-direction:column;align-items:center}
+.c{width:100%;max-width:440px}
+header{text-align:center;margin-bottom:12px}
+h1{font-size:1.3rem;margin:0}
+.sub{font-size:.8rem;color:var(--mu);margin-top:2px}
+.row{display:flex;gap:8px;margin-bottom:10px}
+.rs{flex:1;display:flex;background:var(--card);border-radius:10px;padding:3px;border:1px solid var(--bd)}
+.rb{flex:1;background:0 0;border:none;color:var(--mu);padding:6px 4px;border-radius:7px;font-weight:600;font-size:.82rem;cursor:pointer}
+.rb.a{background:var(--ac);color:#0f172a}
+.cd{background:var(--card);border-radius:14px;padding:12px;margin-bottom:10px;border:1px solid var(--bd)}
+.ih{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+label{font-weight:600;color:var(--ac);font-size:.9rem}
+.u{font-size:.75rem;color:var(--mu)}
+input,select{width:100%;background:var(--bg);border:1px solid var(--bd);color:var(--tx);font-size:1.3rem;font-weight:700;padding:8px 10px;border-radius:9px}
+select{font-size:.95rem;font-weight:600}
+.ri{margin-top:7px;font-size:.82rem;color:var(--mu);background:rgba(15,23,42,.55);padding:8px 10px;border-radius:8px;line-height:1.45}
+.ri strong{color:var(--tx)}
+.ok{color:var(--ok);font-weight:600}
+.wn{color:var(--wn);font-weight:600}
+.bm{border:1px solid rgba(52,211,153,.35);background:rgba(16,185,129,.08)}
+.dg{text-align:center;font-size:.82rem;color:var(--mu)}
+</style>
+</head>
+<body>
+<div class="c">
+<header><h1>Epson EB-L1505U</h1><div class="sub" id="hs">ELPLM15 · Ratio 1.57–2.56:1 · Shift V ±60%</div></header>
+<div class="row">
+<div class="rs" id="rg"><button class="rb a" onclick="sr(1.6,this)">16:10</button><button class="rb" onclick="sr(16/9,this)">16:9</button><button class="rb" onclick="sr(4/3,this)">4:3</button></div>
+<div class="rs" id="mg"><button class="rb a" onclick="sm(0,this)">Table</button><button class="rb" onclick="sm(1,this)">Plafond</button></div>
+</div>
+<div class="cd">
+<div class="ih"><label>Objectif monté</label><span class="u" id="zt">Zoom 1.63x</span></div>
+<select id="ls" onchange="cl()">
+<option value="0" selected>ELPLM15 / M09 — Standard (1.57–2.56:1)</option>
+<option value="1">ELPLX02 / X02W — Ultra-courte fixe (0.35:1)</option>
+<option value="2">ELPLU03 / U03S — Courte #1 (0.48–0.57:1)</option>
+<option value="3">ELPLU04 — Courte #2 (0.64–0.77:1)</option>
+<option value="4">ELPLW05 — Grand-angle #1 (0.77–1.07:1)</option>
+<option value="5">ELPLW08 — Grand-angle (0.86–1.20:1)</option>
+<option value="6">ELPLW06 — Grand-angle #2 (1.19–1.62:1)</option>
+<option value="7">ELPLM10 — Moyenne #3 (2.42–3.71:1)</option>
+<option value="8">ELPLM11 — Moyenne #4 (3.54–5.41:1)</option>
+<option value="9">ELPLL08 — Longue focale (5.27–7.41:1)</option>
+</select>
+<div class="ri" id="li">Lens Shift optique : Vertical <strong>±60 %</strong> · Horizontal <strong>±18 %</strong></div>
+</div>
+<div class="cd"><div class="ih"><label>Distance (recul)</label><span class="u">mètres (m)</span></div><input type="number" id="d" step="0.01" inputmode="decimal" placeholder="Ex: 5.00" oninput="cd()"><div class="ri" id="di">Entrez votre distance de recul</div></div>
+<div class="cd"><div class="ih"><label>Hauteur objectif</label><span class="u">depuis le sol (m)</span></div><input type="number" id="ph" step="0.01" inputmode="decimal" value="1.20" oninput="ca()"><div class="ri" id="si">Entrez un recul pour voir le placement optique</div></div>
+<div class="cd bm" id="mc" style="display:none"><div class="ih"><label style="color:var(--ok)">Image MAX la plus basse (sans déformation)</label></div><div class="ri" id="mi" style="margin-top:0"></div></div>
+<div class="cd"><div class="ih"><label>Largeur image</label><span class="u">mètres (m)</span></div><input type="number" id="w" step="0.01" inputmode="decimal" placeholder="Ex: 3.00" oninput="cw()"><div class="ri" id="wi">Plage zoom largeur</div></div>
+<div class="cd"><div class="ih"><label>Hauteur image</label><span class="u">mètres (m)</span></div><input type="number" id="h" step="0.01" inputmode="decimal" placeholder="Ex: 1.88" oninput="ch()"><div class="ri" id="hi">Plage zoom hauteur</div></div>
+<div class="dg" id="dg">Diagonale : --</div>
+</div>
+<script>
+const L=[
+['ELPLM15',1.57,2.56,-.6,.6,.18],['ELPLX02',.35,.35,0,.17,.1],['ELPLU03',.48,.57,-.6,.6,.18],
+['ELPLU04',.64,.77,-.6,.6,.18],['ELPLW05',.77,1.07,-.6,.6,.18],['ELPLW08',.86,1.2,-.6,.6,.18],
+['ELPLW06',1.19,1.62,-.6,.6,.18],['ELPLM10',2.42,3.71,-.6,.6,.18],['ELPLM11',3.54,5.41,-.6,.6,.18],
+['ELPLL08',5.27,7.41,-.6,.6,.18]
+];
+let c=L[0],r=1.6,le='d',m=0,w1=0,w2=0,h1=0,h2=0;
+const g=id=>document.getElementById(id),dE=g('d'),wE=g('w'),hE=g('h'),pE=g('ph');
+function cl(){
+c=L[g('ls').value];
+let fx=c[1]===c[2],vt=c[3]===0?'0 à +'+Math.round(c[4]*100)+'%':'±'+Math.round(c[4]*100)+'%',ht='±'+Math.round(c[5]*100)+'%',rt=fx?c[1].toFixed(2)+':1':c[1].toFixed(2)+'–'+c[2].toFixed(2)+':1';
+g('zt').textContent=fx?'Focale fixe':'Zoom '+(c[2]/c[1]).toFixed(2)+'x';
+g('hs').textContent=c[0]+' · Ratio '+rt+' · Shift V '+vt;
+g('li').innerHTML='Lens Shift optique : Vertical <strong>'+vt+'</strong> · Horizontal <strong>'+ht+'</strong>';
+ca();
+}
+function sr(v,b){r=v;document.querySelectorAll('#rg .rb').forEach(x=>x.classList.remove('a'));b.classList.add('a');ca()}
+function sm(v,b){m=v;document.querySelectorAll('#mg .rb').forEach(x=>x.classList.remove('a'));b.classList.add('a');ca()}
+function ca(){if(le==='d')cd();else if(le==='w')cw();else ch()}
+function ud(a,b){let e=Math.hypot(a,a/r),f=Math.hypot(b,b/r);g('dg').innerHTML=Math.abs(a-b)<.005?'Diagonale : <strong>'+e.toFixed(2)+' m</strong> ('+Math.round(e*39.37)+'")':'Diagonale : <strong>'+e.toFixed(2)+' m</strong> à <strong>'+f.toFixed(2)+' m</strong>'}
+function gb(p,H){let b1=m===0?p-.5*H+c[3]*H:p-.5*H-c[4]*H,b2=m===0?p-.5*H+c[4]*H:p-.5*H-c[3]*H;return[b1,b2,b1+H,b2+H]}
+function cs(){
+let p=parseFloat(pE.value),H=parseFloat(hE.value),W=parseFloat(wE.value);
+if(isNaN(p)||!H||H<=0)return;
+let b=gb(p,H),sh=(W*c[5]).toFixed(2);
+g('si').innerHTML='<span class="ok">Plage verticale sans déformation</span> ('+W.toFixed(2)+'×'+H.toFixed(2)+' m) :<br>• Bas : <strong>'+b[0].toFixed(2)+' m</strong> à <strong>'+b[1].toFixed(2)+' m</strong><br>• Haut : <strong>'+b[2].toFixed(2)+' m</strong> à <strong>'+b[3].toFixed(2)+' m</strong><br>• Décalage latéral : <strong>±'+sh+' m</strong>';
+if(!w2||w2<=0){g('mc').style.display='none';return}
+g('mc').style.display='block';
+let bm=gb(p,h2),sp=m===0?Math.round(c[3]*100):Math.round(c[4]*100),st=(c[1]===c[2]&&c[3]===0&&m===0)?'Shift V à 0 % (offset fixe)':'Shift V max vers le bas ('+(sp>0?'+'+sp:sp)+' %)';
+let al='';
+if(bm[0]<0){let fc=m===0?(.5-c[3]):(.5+c[4]),mh=p/fc;al='<br><span class="wn">⚠ Touche le sol ('+bm[0].toFixed(2)+' m) :</span> réduis le zoom à <strong>'+(mh*r).toFixed(2)+'×'+mh.toFixed(2)+' m</strong> max.'}
+g('mi').innerHTML='• Dimensions max (ratio '+c[1].toFixed(2)+':1) : <strong>'+w2.toFixed(2)+'×'+h2.toFixed(2)+' m</strong> (diag. '+Math.hypot(w2,h2).toFixed(2)+' m)<br>• Réglage : <strong>'+st+'</strong><br>• Haut image : <strong>'+bm[2].toFixed(2)+' m</strong> · Bas image : <strong>'+bm[0].toFixed(2)+' m</strong>'+al;
+}
+function cd(){le='d';let v=parseFloat(dE.value);if(!v||v<=0)return;w1=v/c[2];w2=v/c[1];h1=w1/r;h2=w2/r;wE.value=w2.toFixed(2);hE.value=h2.toFixed(2);g('di').innerHTML='Recul fixé à <strong>'+v.toFixed(2)+' m</strong>';g('wi').innerHTML=c[1]===c[2]?'Largeur fixe : <strong>'+w2.toFixed(2)+' m</strong>':'Zoom largeur : <strong>'+w1.toFixed(2)+' m</strong> à <strong>'+w2.toFixed(2)+' m</strong>';g('hi').innerHTML=c[1]===c[2]?'Hauteur fixe : <strong>'+h2.toFixed(2)+' m</strong>':'Zoom hauteur : <strong>'+h1.toFixed(2)+' m</strong> à <strong>'+h2.toFixed(2)+' m</strong>';ud(w1,w2);cs()}
+function cw(){le='w';let v=parseFloat(wE.value);if(!v||v<=0)return;w1=v;w2=v;h1=v/r;h2=v/r;let d1=v*c[1],d2=v*c[2];hE.value=h1.toFixed(2);dE.value=d1.toFixed(2);g('di').innerHTML=c[1]===c[2]?'Recul exact : <strong>'+d1.toFixed(2)+' m</strong>':'Recul possible : <strong>'+d1.toFixed(2)+' m</strong> à <strong>'+d2.toFixed(2)+' m</strong>';g('wi').innerHTML='Largeur fixée à <strong>'+v.toFixed(2)+' m</strong>';g('hi').innerHTML='Hauteur exacte : <strong>'+h1.toFixed(2)+' m</strong>';ud(v,v);cs()}
+function ch(){le='h';let v=parseFloat(hE.value);if(!v||v<=0)return;let w=v*r;w1=w;w2=w;h1=v;h2=v;let d1=w*c[1],d2=w*c[2];wE.value=w.toFixed(2);dE.value=d1.toFixed(2);g('di').innerHTML=c[1]===c[2]?'Recul exact : <strong>'+d1.toFixed(2)+' m</strong>':'Recul possible : <strong>'+d1.toFixed(2)+' m</strong> à <strong>'+d2.toFixed(2)+' m</strong>';g('wi').innerHTML='Largeur exacte : <strong>'+w.toFixed(2)+' m</strong>';g('hi').innerHTML='Hauteur fixée à <strong>'+v.toFixed(2)+' m</strong>';ud(w,w);cs()}
+</script>
+</body>
+</html>
