@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -7,46 +7,227 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Optoma ZU607T</title>
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--border:#334155}
+:root{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--ok:#34d399;--warn:#fbbf24;--border:#334155}
 *{box-sizing:border-box;font-family:-apple-system,sans-serif}
-body{background:var(--bg);color:var(--text);margin:0;padding:20px;display:flex;flex-direction:column;align-items:center}
-.c{width:100%;max-width:420px}
-header{text-align:center;margin-bottom:20px}
-h1{font-size:1.4rem;margin:0}
-.sub{font-size:.85rem;color:var(--muted)}
-.rs{display:flex;background:var(--card);border-radius:12px;padding:4px;margin-bottom:18px;border:1px solid var(--border)}
-.rb{flex:1;background:0 0;border:none;color:var(--muted);padding:8px;border-radius:8px;font-weight:600}
+body{background:var(--bg);color:var(--text);margin:0;padding:18px;display:flex;flex-direction:column;align-items:center}
+.c{width:100%;max-width:440px}
+header{text-align:center;margin-bottom:16px}
+h1{font-size:1.35rem;margin:0}
+.sub{font-size:.82rem;color:var(--muted);margin-top:2px}
+.row{display:flex;gap:8px;margin-bottom:14px}
+.rs{flex:1;display:flex;background:var(--card);border-radius:12px;padding:4px;border:1px solid var(--border)}
+.rb{flex:1;background:0 0;border:none;color:var(--muted);padding:7px 4px;border-radius:8px;font-weight:600;font-size:.85rem;cursor:pointer}
 .rb.a{background:var(--accent);color:#0f172a}
-.cd{background:var(--card);border-radius:16px;padding:16px;margin-bottom:14px;border:1px solid var(--border)}
-.ih{display:flex;justify-content:space-between;margin-bottom:8px}
-label{font-weight:600;color:var(--accent)}
-.u{font-size:.8rem;color:var(--muted)}
-input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);font-size:1.5rem;font-weight:700;padding:10px;border-radius:10px}
-.ri{margin-top:8px;font-size:.85rem;color:var(--muted);background:rgba(15,23,42,.5);padding:8px;border-radius:8px}
+.cd{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;border:1px solid var(--border)}
+.ih{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+label{font-weight:600;color:var(--accent);font-size:.95rem}
+.u{font-size:.78rem;color:var(--muted)}
+input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);font-size:1.4rem;font-weight:700;padding:9px 10px;border-radius:10px}
+.ri{margin-top:8px;font-size:.84rem;color:var(--muted);background:rgba(15,23,42,.55);padding:9px 11px;border-radius:8px;line-height:1.5}
 .ri strong{color:var(--text)}
-.dg{text-align:center;font-size:.85rem;color:var(--muted)}
+.ok{color:var(--ok);font-weight:600}
+.warn{color:var(--warn);font-weight:600}
+.boxMax{border:1px solid rgba(52,211,153,.35);background:rgba(16,185,129,.08)}
+.dg{text-align:center;font-size:.85rem;color:var(--muted);margin-top:4px}
 </style>
 </head>
 <body>
 <div class="c">
-<header><h1>Optoma ZU607T</h1><div class="sub">Ratio 1.20:1 - 1.92:1 (Zoom 1.6x)</div></header>
-<div class="rs">
+<header>
+<h1>Optoma ZU607T</h1>
+<div class="sub">Zoom 1.20:1 – 1.92:1 · Lens Shift V -100/+120% · H ±10%</div>
+</header>
+
+<div class="row">
+<div class="rs" id="ratioGroup">
 <button class="rb a" onclick="sr(1.6,this)">16:10</button>
 <button class="rb" onclick="sr(16/9,this)">16:9</button>
 <button class="rb" onclick="sr(4/3,this)">4:3</button>
 </div>
-<div class="cd"><div class="ih"><label>Distance</label><span class="u">mètres (m)</span></div><input type="number" id="d" step="0.01" inputmode="decimal" placeholder="Ex: 3.50" oninput="cd()"><div class="ri" id="di">Entrez une mesure</div></div>
-<div class="cd"><div class="ih"><label>Largeur</label><span class="u">mètres (m)</span></div><input type="number" id="w" step="0.01" inputmode="decimal" placeholder="Ex: 2.50" oninput="cw()"><div class="ri" id="wi">Plage zoom largeur</div></div>
-<div class="cd"><div class="ih"><label>Hauteur</label><span class="u">mètres (m)</span></div><input type="number" id="h" step="0.01" inputmode="decimal" placeholder="Ex: 1.56" oninput="ch()"><div class="ri" id="hi">Plage zoom hauteur</div></div>
+<div class="rs" id="mountGroup">
+<button class="rb a" onclick="sm('table',this)">Table</button>
+<button class="rb" onclick="sm('ceiling',this)">Plafond</button>
+</div>
+</div>
+
+<div class="cd">
+<div class="ih"><label>Distance (recul)</label><span class="u">mètres (m)</span></div>
+<input type="number" id="d" step="0.01" inputmode="decimal" placeholder="Ex: 4.00" oninput="cd()">
+<div class="ri" id="di">Entrez votre distance de recul</div>
+</div>
+
+<div class="cd">
+<div class="ih"><label>Hauteur de l'objectif</label><span class="u">depuis le sol (m)</span></div>
+<input type="number" id="ph" step="0.01" inputmode="decimal" value="1.20" placeholder="Ex: 1.20" oninput="calcAll()">
+<div class="ri" id="si">Entrez un recul pour voir l'image max la plus basse</div>
+</div>
+
+<div class="cd boxMax" id="maxCard" style="display:none">
+<div class="ih"><label style="color:var(--ok)">Image MAX la plus basse (sans déformation)</label></div>
+<div class="ri" id="maxInfo" style="margin-top:0"></div>
+</div>
+
+<div class="cd">
+<div class="ih"><label>Largeur image</label><span class="u">mètres (m)</span></div>
+<input type="number" id="w" step="0.01" inputmode="decimal" placeholder="Ex: 2.50" oninput="cw()">
+<div class="ri" id="wi">Plage zoom largeur</div>
+</div>
+
+<div class="cd">
+<div class="ih"><label>Hauteur image</label><span class="u">mètres (m)</span></div>
+<input type="number" id="h" step="0.01" inputmode="decimal" placeholder="Ex: 1.56" oninput="ch()">
+<div class="ri" id="hi">Plage zoom hauteur</div>
+</div>
+
 <div class="dg" id="dg">Diagonale : --</div>
 </div>
+
 <script>
-let r=1.6,le='d';const dE=document.getElementById('d'),wE=document.getElementById('w'),hE=document.getElementById('h');
-function sr(v,b){r=v;document.querySelectorAll('.rb').forEach(x=>x.classList.remove('a'));b.classList.add('a');if(le=='d')cd();else if(le=='w')cw();else ch()}
-function ud(a,b){const c=a/r,d=b/r,e=Math.hypot(a,c),f=Math.hypot(b,d);document.getElementById('dg').innerHTML=Math.abs(a-b)<.005?`Diagonale : <strong>${e.toFixed(2)} m</strong> (${Math.round(e*39.37)}")`:`Diagonale : <strong>${e.toFixed(2)} m</strong> à <strong>${f.toFixed(2)} m</strong>`}
-function cd(){le='d';const v=parseFloat(dE.value);if(!v||v<=0)return;const a=v/1.92,b=v/1.2;wE.value=((a+b)/2).toFixed(2);hE.value=(((a+b)/2)/r).toFixed(2);document.getElementById('di').innerHTML=`Fixée à <strong>${v.toFixed(2)} m</strong>`;document.getElementById('wi').innerHTML=`Zoom : <strong>${a.toFixed(2)} m</strong> à <strong>${b.toFixed(2)} m</strong>`;document.getElementById('hi').innerHTML=`Zoom : <strong>${(a/r).toFixed(2)} m</strong> à <strong>${(b/r).toFixed(2)} m</strong>`;ud(a,b)}
-function cw(){le='w';const v=parseFloat(wE.value);if(!v||v<=0)return;const a=v*1.2,b=v*1.92;hE.value=(v/r).toFixed(2);dE.value=((a+b)/2).toFixed(2);document.getElementById('di').innerHTML=`Recul : <strong>${a.toFixed(2)} m</strong> à <strong>${b.toFixed(2)} m</strong>`;document.getElementById('wi').innerHTML=`Fixée à <strong>${v.toFixed(2)} m</strong>`;document.getElementById('hi').innerHTML=`Exacte : <strong>${(v/r).toFixed(2)} m</strong>`;ud(v,v)}
-function ch(){le='h';const v=parseFloat(hE.value);if(!v||v<=0)return;const w=v*r,a=w*1.2,b=w*1.92;wE.value=w.toFixed(2);dE.value=((a+b)/2).toFixed(2);document.getElementById('di').innerHTML=`Recul : <strong>${a.toFixed(2)} m</strong> à <strong>${b.toFixed(2)} m</strong>`;document.getElementById('wi').innerHTML=`Exacte : <strong>${w.toFixed(2)} m</strong>`;document.getElementById('hi').innerHTML=`Fixée à <strong>${v.toFixed(2)} m</strong>`;ud(w,w)}
+let r=1.6, le='d', mount='table', wMin=0, wMax=0, hMin=0, hMax=0;
+const dE=document.getElementById('d'), wE=document.getElementById('w'), hE=document.getElementById('h'), phE=document.getElementById('ph');
+
+function sr(v,b){
+  r=v;
+  document.querySelectorAll('#ratioGroup .rb').forEach(x=>x.classList.remove('a'));
+  b.classList.add('a');
+  calcAll();
+}
+
+function sm(m,b){
+  mount=m;
+  document.querySelectorAll('#mountGroup .rb').forEach(x=>x.classList.remove('a'));
+  b.classList.add('a');
+  calcAll();
+}
+
+function calcAll(){
+  if(le==='d') cd();
+  else if(le==='w') cw();
+  else ch();
+}
+
+function ud(a,b){
+  const c=a/r, d=b/r, e=Math.hypot(a,c), f=Math.hypot(b,d);
+  document.getElementById('dg').innerHTML=Math.abs(a-b)<.005
+    ? `Diagonale : <strong>${e.toFixed(2)} m</strong> (${Math.round(e*39.37)}")`
+    : `Diagonale : <strong>${e.toFixed(2)} m</strong> à <strong>${f.toFixed(2)} m</strong>`;
+}
+
+function updateMaxLowest(){
+  const ph=parseFloat(phE.value);
+  const card=document.getElementById('maxCard');
+  const box=document.getElementById('maxInfo');
+  if(isNaN(ph) || !wMax || wMax<=0){
+    card.style.display='none';
+    return;
+  }
+  card.style.display='block';
+  const W=wMax, H=hMax, diag=Math.hypot(W,H);
+  let botLowest, topLowest, shiftTxt;
+
+  if(mount==='table'){
+    // Pose sur table : Lens shift vertical min = -100% -> haut de l'image aligné sur l'objectif
+    topLowest = ph;
+    botLowest = ph - H;
+    shiftTxt = 'Lens Shift V au minimum (-100 %)';
+  } else {
+    // Pose plafond : Lens shift vertical max = +120% -> image décalée au max vers le bas
+    topLowest = ph - 0.20 * H;
+    botLowest = ph - 1.20 * H;
+    shiftTxt = 'Lens Shift V au maximum (+120 %)';
+  }
+
+  let alertFloor = '';
+  if(botLowest < 0){
+    const maxHFloor = mount==='table' ? ph : (ph / 1.20);
+    const maxWFloor = maxHFloor * r;
+    alertFloor = `<br><span class="warn">⚠ Touche le sol (${botLowest.toFixed(2)} m) :</span> pour rester au-dessus du sol sans déformation, réduis le zoom à <strong>${maxWFloor.toFixed(2)} × ${maxHFloor.toFixed(2)} m</strong> max (ou monte le projecteur).`;
+  }
+
+  box.innerHTML =
+    `• Dimensions max (zoom 1.20:1) : <strong>${W.toFixed(2)} m (L) × ${H.toFixed(2)} m (H)</strong> (diag. ${diag.toFixed(2)} m)<br>`+
+    `• Réglage optique : <strong>${shiftTxt}</strong><br>`+
+    `• Haut de l'image : <strong>${topLowest.toFixed(2)} m</strong> du sol<br>`+
+    `• Bas de l'image : <strong>${botLowest.toFixed(2)} m</strong> du sol` + alertFloor;
+}
+
+function calcShift(){
+  const ph=parseFloat(phE.value);
+  const hCur=parseFloat(hE.value);
+  const wCur=parseFloat(wE.value);
+  if(isNaN(ph) || !hCur || hCur<=0){
+    document.getElementById('si').innerHTML='Renseignez la hauteur du projecteur et une distance';
+    return;
+  }
+  const shiftH=(wCur*0.10).toFixed(2);
+  let botMin, botMax, topMin, topMax;
+  if(mount==='table'){
+    botMin = ph - 1.0 * hCur;
+    botMax = ph + 0.2 * hCur;
+    topMin = botMin + hCur;
+    topMax = botMax + hCur;
+  } else {
+    topMax = ph + 1.0 * hCur;
+    topMin = ph - 0.2 * hCur;
+    botMax = topMax - hCur;
+    botMin = topMin - hCur;
+  }
+
+  document.getElementById('si').innerHTML =
+    `<span class="ok">Plage verticale sans déformation</span> (pour ${wCur.toFixed(2)} × ${hCur.toFixed(2)} m) :<br>`+
+    `• Bas de l'image : entre <strong>${botMin.toFixed(2)} m</strong> et <strong>${botMax.toFixed(2)} m</strong><br>`+
+    `• Haut de l'image : entre <strong>${topMin.toFixed(2)} m</strong> et <strong>${topMax.toFixed(2)} m</strong><br>`+
+    `• Décalage latéral : <strong>±${shiftH} m</strong>`;
+  updateMaxLowest();
+}
+
+function cd(){
+  le='d';
+  const v=parseFloat(dE.value);
+  if(!v||v<=0) return;
+  wMin=v/1.92; wMax=v/1.2;
+  hMin=wMin/r; hMax=wMax/r;
+  wE.value=wMax.toFixed(2);
+  hE.value=hMax.toFixed(2);
+  document.getElementById('di').innerHTML=`Recul fixé à <strong>${v.toFixed(2)} m</strong>`;
+  document.getElementById('wi').innerHTML=`Plage zoom largeur : <strong>${wMin.toFixed(2)} m</strong> à <strong>${wMax.toFixed(2)} m</strong>`;
+  document.getElementById('hi').innerHTML=`Plage zoom hauteur : <strong>${hMin.toFixed(2)} m</strong> à <strong>${hMax.toFixed(2)} m</strong>`;
+  ud(wMin,wMax);
+  calcShift();
+}
+
+function cw(){
+  le='w';
+  const v=parseFloat(wE.value);
+  if(!v||v<=0) return;
+  wMin=v; wMax=v;
+  hMin=v/r; hMax=v/r;
+  const dMin=v*1.2, dMax=v*1.92;
+  hE.value=hMin.toFixed(2);
+  dE.value=dMin.toFixed(2);
+  document.getElementById('di').innerHTML=`Recul possible : <strong>${dMin.toFixed(2)} m</strong> à <strong>${dMax.toFixed(2)} m</strong>`;
+  document.getElementById('wi').innerHTML=`Largeur fixée à <strong>${v.toFixed(2)} m</strong>`;
+  document.getElementById('hi').innerHTML=`Hauteur exacte : <strong>${hMin.toFixed(2)} m</strong>`;
+  ud(v,v);
+  calcShift();
+}
+
+function ch(){
+  le='h';
+  const v=parseFloat(hE.value);
+  if(!v||v<=0) return;
+  const w=v*r;
+  wMin=w; wMax=w;
+  hMin=v; hMax=v;
+  const dMin=w*1.2, dMax=w*1.92;
+  wE.value=w.toFixed(2);
+  dE.value=dMin.toFixed(2);
+  document.getElementById('di').innerHTML=`Recul possible : <strong>${dMin.toFixed(2)} m</strong> à <strong>${dMax.toFixed(2)} m</strong>`;
+  document.getElementById('wi').innerHTML=`Largeur exacte : <strong>${w.toFixed(2)} m</strong>`;
+  document.getElementById('hi').innerHTML=`Hauteur fixée à <strong>${v.toFixed(2)} m</strong>`;
+  ud(w,w);
+  calcShift();
+}
 </script>
 </body>
 </html>
